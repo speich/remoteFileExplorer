@@ -4,29 +4,31 @@
  * This file needs to be included in every page
  */
 
-// Autoload own classes when running standalone (composer.json + vendor/ present).
-// When integrated into another site (e.g. speich.net), the host application's
-// autoloader resolves the remoteFileExplorer classes instead.
+// Autoload classes: use own autoloader when running standalone
+// (../library/vendor/), else the host site's autoloader when integrated into
+// a site's library folder (../../vendor/ = the site's library/vendor/).
 if (file_exists(__DIR__.'/../library/vendor/autoload.php')) {
-	require_once __DIR__.'/../library/vendor/autoload.php';
+    require_once __DIR__.'/../library/vendor/autoload.php';
+} elseif (file_exists(__DIR__.'/../../vendor/autoload.php')) {
+    require_once __DIR__.'/../../vendor/autoload.php';
 }
 
 $timeout = 30;
 set_time_limit($timeout);
 date_default_timezone_set('Europe/Zurich');
 
-// If you want to work on different servers and subdirectories set this path
-$path = '/';
-
-// make include paths available to pages independent on subdir they reside in. On windows this has to be absolute paths
-$absPath = rtrim($_SERVER['DOCUMENT_ROOT'], '/').$path;
+// Base rfe paths on this file's location instead of the DOCUMENT_ROOT, so it
+// works both standalone and integrated into a site's library folder
+// (e.g. speich.net/library/remoteFileExplorer/php/).
+// This file resides directly in the php/ folder.
+$phpPath = rtrim(__DIR__, '/').'/';
 
 // config paths
 $rfeConfig = [
     'paths' => [
-        'webroot' => $absPath,
-        'demo' => $absPath.'php/fs/demo/',
-        'fileSystemRoot' => $absPath.'php/fs/',
-        'thumbnailCache' => $absPath.'php/fs/cache/'
+        'webroot' => $phpPath,
+        'demo' => $phpPath.'fs/demo/',
+        'fileSystemRoot' => $phpPath.'fs/',
+        'thumbnailCache' => $phpPath.'fs/cache/'
     ]
 ];
