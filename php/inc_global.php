@@ -4,7 +4,12 @@
  * This file needs to be included in every page
  */
 
-require_once __DIR__.'/../library/vendor/autoload.php';
+// Autoload own classes when running standalone (composer.json + vendor/ present).
+// When integrated into another site (e.g. speich.net), the host application's
+// autoloader resolves the remoteFileExplorer classes instead.
+if (file_exists(__DIR__.'/../library/vendor/autoload.php')) {
+	require_once __DIR__.'/../library/vendor/autoload.php';
+}
 
 $timeout = 30;
 set_time_limit($timeout);
