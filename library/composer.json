@@ -3,7 +3,7 @@
     "roave/security-advisories": "dev-latest"
   },
   "require": {
-    "speich/websitetemplate": "0.8.*"
+    "speich/websitetemplate": "dev-dev"
   },
   "autoload": {
     "psr-4": {
